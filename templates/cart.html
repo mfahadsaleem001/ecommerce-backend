@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <h1>My Shopping Cart</h1>
+
+    {% if cart %}
+    <!-- Cart Table -->
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price * item.quantity }}</td>
+                <td>
+                    <a href="/decrease_quantity/{{ item.product_id }}" class="btn btn-decrease">-</a>
+                    <a href="/increase_quantity/{{ item.product_id }}" class="btn btn-increase">+</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Grand Total & Clear Cart -->
+    <div class="cart-footer">
+        <p class="grand-total">Grand Total: ₹{{ grand_total }}</p>
+        <a href="/clear_cart" class="btn btn-clear">Clear Cart</a>
+    </div>
+
+    {% else %}
+    <p class="empty-cart">Your cart is empty.</p>
+    {% endif %}
+</div>
